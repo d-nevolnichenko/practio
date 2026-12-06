@@ -12,6 +12,13 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <!-- Umami Cloud analytics. The website id is public. The CSP in
+         docker/caddy/Caddyfile allows this script and its events. -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="db9ed631-9ab8-4df7-8cbc-397710ad17b3"
+    ></script>
   </head>
   <body>
     <div id="root"></div>

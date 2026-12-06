@@ -7,6 +7,7 @@ import { routes } from '@/shared/config/routes';
 import { isRtkApiError, setAccessToken } from '@/shared/api';
 import { useFieldProps } from '@/shared/hooks/use-field-props';
 import { useTranslate } from '@/shared/i18n';
+import { AnalyticsEvent, trackEvent } from '@/shared/utils/track-event';
 import { useLazyCurrentUserQuery } from '@/entities/session';
 import { useLoginMutation } from '../api/auth-api';
 import { loginInputDefaults, loginInputSchema } from '../utils/login-input';
@@ -46,6 +47,7 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
 
       const message = ERROR_MAPS[code] || 'login-failed';
 
+      trackEvent(AnalyticsEvent.LoginFailed, { code });
       toast.error(t(message));
       return;
     }
@@ -61,6 +63,7 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
       return;
     }
 
+    trackEvent(AnalyticsEvent.Login);
     onLoggedIn();
   });
 

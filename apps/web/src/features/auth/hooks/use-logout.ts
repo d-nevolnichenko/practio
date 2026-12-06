@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { baseApi, clearAccessToken, isRtkApiError } from '@/shared/api';
 import { useAppDispatch } from '@/shared/store';
+import { AnalyticsEvent, trackEvent } from '@/shared/utils/track-event';
 import { useLogoutMutation } from '../api/auth-api';
 
 // Resolves to false when the server call failed. Local sign-out happens
@@ -17,7 +18,12 @@ export function useLogout() {
     clearAccessToken();
     dispatch(baseApi.util.resetApiState());
 
-    return !isRtkApiError(result);
+    const isLoggedOut = !isRtkApiError(result);
+    if (isLoggedOut) {
+      trackEvent(AnalyticsEvent.Logout);
+    }
+
+    return isLoggedOut;
   }, [dispatch, performLogout]);
 
   return { logout, isLoading };

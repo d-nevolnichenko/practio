@@ -16,7 +16,9 @@
 		# Everything loads from this origin; fonts are bundled. Styles allow
 		# 'unsafe-inline' because MUI (Emotion) injects <style> tags at runtime.
 		# frame-ancestors 'none' stops other sites from framing the app.
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+			# Umami Cloud analytics loads its script from cloud.umami.is and
+			# sends events to api-gateway.umami.dev.
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api-gateway.umami.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 	}
 
 	# The API. Its routes all start with /api.

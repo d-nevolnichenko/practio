@@ -146,3 +146,12 @@ dc exec postgres pg_dump -U practio practio > backup.sql
 - Ports 80 and 443 (TCP) and 443 (UDP) must be reachable for the ACME challenge and HTTP/3. Postgres is never published.
 - Without a domain, `<ip>.sslip.io` works as the host (`WEB_ORIGIN=https://<ip>.sslip.io`) and still gets a valid certificate.
 - To build and run the same stack on your own machine, use `npm run prod:local:up` (see the README).
+
+## Analytics
+
+Visits and a few auth events go to Umami Cloud (cloud.umami.is); nothing is self-hosted.
+
+- The script and its public website id are in `apps/web/index.html`.
+- `docker/caddy/Caddyfile` allows `cloud.umami.is` (script) and `api-gateway.umami.dev` (events) in the CSP. Change both together if the Umami hosts change.
+- Custom events (`login`, `login-failed`, `logout`, `session-expired`) go through `trackEvent` in `apps/web/src/shared/utils/track-event.ts`. It does nothing when the script is blocked.
+- User ids and emails are not sent.
