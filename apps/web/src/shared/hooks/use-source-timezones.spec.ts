@@ -8,6 +8,11 @@ describe('TIME_ZONES', () => {
     expect(TIME_ZONES).toContain('Europe/Warsaw');
     expect(TIME_ZONES).toEqual([...TIME_ZONES].sort());
   });
+
+  it('uses the current name of a renamed zone', () => {
+    expect(TIME_ZONES).toContain('Europe/Kyiv');
+    expect(TIME_ZONES).not.toContain('Europe/Kiev');
+  });
 });
 
 describe('useSourceTimezones', () => {
